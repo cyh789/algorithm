@@ -31,7 +31,7 @@ class Solution {
             int next = arr[i+1];
             if (current != next) {
                 current = next;
-                answer.add(next);
+                answer.add(current);
             }
         }
 
