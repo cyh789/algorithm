@@ -1,5 +1,7 @@
 package com.algo.backup.programmers.prog_08.prog_0825_017_둘만의_암호_999999999;
 
+import java.util.Arrays;
+
 //둘만의암호
 public class Solution {
 
@@ -34,6 +36,21 @@ public class Solution {
     // 따라서 'b', 'd'를 제외하고 'a'에서 5만큼 뒤에 있는 알파벳은 [c, e, f, g, h] 순서에 의해 'h'가 됩니다.
     // 나머지 "ukks" 또한 위 규칙대로 바꾸면 "appy"가 되며 결과는 "happy"가 됩니다.
     public static String solution(String s, String skip, int index) {
-        return null;
+
+        char[] sTemp = s.toCharArray();
+        StringBuilder answer = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char selected = sTemp[i];
+
+            int sTempIdx = 0;
+            while (index > sTempIdx) {
+                selected++;
+                if (selected > 'z') selected = 'a';
+                if (!skip.contains(String.valueOf(selected))) sTempIdx++;
+            }
+            answer.append(selected);
+        }
+
+        return answer.toString();
     }
 }
