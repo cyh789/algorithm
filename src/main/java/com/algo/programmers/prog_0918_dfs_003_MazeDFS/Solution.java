@@ -39,7 +39,6 @@ public class Solution {
 
             //여기서는 필요없긴한데, 백트래킹 할 경우에는 중복 방지를 위해 필수
             visited[x][y] = false;
-            totalMove--;
             return;
         }
 
