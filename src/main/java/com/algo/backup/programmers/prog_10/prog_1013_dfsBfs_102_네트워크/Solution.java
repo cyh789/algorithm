@@ -64,15 +64,10 @@ public class Solution {
         cnt = 0;
         LinkedList<int[]> result = new LinkedList<>();
         for (int i = 0; i < n; i++) {
-            if (visited[i]) {
-                //System.out.println("continue=" + (i+1));
-                continue;
-            }
+            if (visited[i]) continue;
             dfs(computers, i, visited, result);
             cnt++;
         }
-        for (int[] arr : result) System.out.print(Arrays.toString(arr) + " ");
-        System.out.println();
 
         return cnt;
     }
@@ -82,11 +77,7 @@ public class Solution {
 
         for (int i = 0; i < computers[idx].length; i++) {
             if (visited[i]) continue;
-            if (computers[idx][i] == 0) {
-                result.add(new int[]{idx + 1});
-                continue;
-            }
-            if (computers[idx][i] == 1) result.add(new int[]{idx + 1, i + 1});
+            if (computers[idx][i] == 0) continue;
 
             dfs(computers, i, visited, result);
         }
