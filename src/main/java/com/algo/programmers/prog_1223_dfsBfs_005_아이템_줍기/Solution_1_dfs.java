@@ -161,6 +161,7 @@ public class Solution_1_dfs {
             return;
         }
 
+        visited[currX][currY] = true;
         for (int i = 0; i < dx.length; i++) {
             int nextX = currX + dx[i];
             int nextY = currY + dy[i];
@@ -170,9 +171,9 @@ public class Solution_1_dfs {
             if (visited[nextX][nextY]) continue;
             if (maps[nextX][nextY] != 1) continue;
 
-            visited[nextX][nextY] = true;
+//            visited[nextX][nextY] = true;
             dfs(maps, nextX, nextY, endX, endY, visited, cnt + 1);
-            visited[nextX][nextY] = false;
+//            visited[nextX][nextY] = false;
         }
     }
 
