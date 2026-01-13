@@ -20,9 +20,11 @@ public class Solution {
         int[] start = {1, 1}; // 시작점 (1,1)
         int[] end = {3, 3}; // 종료지점 (1,1)
         totalMove = 0;
-        System.out.println("출발점으로 복귀! totalMove=" + totalMove);
+        System.out.println("출발점으로 복귀! result=" + result + " / totalMove=" + totalMove);
     }
     static int totalMove;
+    static int result;
+    static int move;
 
 
     //이동: (1, 1)
