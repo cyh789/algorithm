@@ -17,8 +17,8 @@ public class Solution {
             System.out.println(Arrays.toString(answer));
             System.out.println("=============");
         }
-        //{"ICN", "JFK", "HND", "IAD"}
-        //{"ICN", "ATL", "ICN", "SFO", "ATL", "SFO"}
+        //[ICN, JFK, HND, IAD]
+        //[ICN, ATL, ICN, SFO, ATL, SFO]
     }
     //주어진 항공권을 모두 이용하여 여행경로를 짜려고 합니다. 항상 "ICN" 공항에서 출발합니다.
     //
@@ -45,7 +45,6 @@ public class Solution {
     //["ICN", "SFO", "ATL", "ICN", "ATL", "SFO"] 순으로 방문할 수도 있지만 ["ICN", "ATL", "ICN", "SFO", "ATL", "SFO"] 가 알파벳 순으로 앞섭니다.
 
     public static String[] solution(String[][] tickets) {
-        String[] answer = {};
-        return answer;
+        return null;
     }
 }
