@@ -75,9 +75,9 @@ public class Solution_2_dfs {
     }
 
     private static void dfs(int[][] dungeons, int curr, int depth, boolean[] visited, int count) {
+        maxCnt = Math.max(maxCnt, count);
 
         if (depth == dungeons.length) {
-            maxCnt = Math.max(maxCnt, count);
             return;
         }
 
