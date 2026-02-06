@@ -54,6 +54,9 @@ public class Solution {
     //
     //각 작업에 대해 [작업이 요청되는 시점, 작업의 소요시간]을 담은 2차원 정수 배열 jobs가 매개변수로 주어질 때,
     // 우선순위 디스크 컨트롤러가 이 작업을 처리했을 때 모든 요청 작업의 반환 시간의 평균의 정수부분을 return 하는 solution 함수를 작성해 주세요.
+
+    //{0, 3}, {1, 9}, {3, 5}}
+    //8
     public static int solution(int[][] jobs) {
         return 0;
     }
