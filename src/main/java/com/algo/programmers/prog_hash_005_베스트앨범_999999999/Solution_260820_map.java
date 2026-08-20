@@ -3,7 +3,7 @@ package com.algo.programmers.prog_hash_005_베스트앨범_999999999;
 import java.util.*;
 
 @SuppressWarnings("UnusedAssignment")
-class Solution_260819 {
+class Solution_260820_map {
     public static void main(String[] args) {
         int arrIndex = 1;
         int index = 0;
@@ -43,62 +43,34 @@ class Solution_260819 {
     //장르에 속한 곡이 하나라면, 하나의 곡만 선택합니다.
     //모든 장르는 재생된 횟수가 다릅니다.
     public static int[] solution(String[] genres, int[] plays) {
-        //속한 노래가 많이 재생된 장르를 먼저 수록합니다.
-        Map<String, Genre> genreMap = new HashMap<>();
+        Map<String, Integer> genreTotal = new HashMap<>();
+        Map<String, Map<Integer, Integer>> songTotal = new HashMap<>();
         for (int i = 0; i < genres.length; i++) {
             String genreName = genres[i];
             int play = plays[i];
+            genreTotal.put(genreName, genreTotal.getOrDefault(genreName, 0) + play);
 
-            Genre genre = genreMap.computeIfAbsent(genreName, Genre::new);
-            genre.addSong(new Song(i, play));
+            Map<Integer, Integer> song = new HashMap<>();
+            if (songTotal.containsKey(genreName)) song = songTotal.get(genreName);
+            song.put(i, song.getOrDefault(i, 0) + play);
+            songTotal.put(genreName, song);
         }
 
-        List<Genre> genreList = new ArrayList<>(genreMap.values());
-        genreList.sort(
-                Comparator.comparingInt((Genre g) -> g.totalPlay)
-                        .reversed()
-        );
+        List<String> genreNameList = new ArrayList<>(genreTotal.keySet());
+        genreNameList.sort((o1, o2) -> genreTotal.get(o2) - genreTotal.get(o1));
 
         List<Integer> answer = new ArrayList<>();
-        for (Genre g : genreList) {
-            List<Song> songs = g.songs;
-            songs.sort(
-                    Comparator.comparingInt((Song s) -> s.play)
-                            .reversed()
-                            .thenComparingInt(s -> s.index)
-            );
+        for (String genreName : genreNameList) {
+            Map<Integer, Integer> song = songTotal.get(genreName);
 
-            answer.add(songs.get(0).index);
-            if (songs.size() > 1) answer.add(songs.get(1).index);
+            List<Integer> songCountList = new ArrayList<>(song.keySet());
+            songCountList.sort((o1, o2) ->
+                    song.get(o1).equals(song.get(o2)) ? o1 - o2 : song.get(o2) - song.get(o1));
+
+            answer.add(songCountList.get(0));
+            if (songCountList.size() > 1) answer.add(songCountList.get(1));
         }
 
-        return answer.stream()
-                .mapToInt(Integer::intValue)
-                .toArray();
-    }
-
-    private static class Genre {
-        final String name;
-        int totalPlay;
-        final List<Song> songs = new ArrayList<>();
-
-        Genre(String name) {
-            this.name = name;
-        }
-
-        void addSong(Song song) {
-            this.totalPlay += song.play;
-            this.songs.add(song);
-        }
-    }
-
-    static class Song {
-        int index;
-        int play;
-
-        Song(int index, int play) {
-            this.index = index;
-            this.play = play;
-        }
+        return answer.stream().mapToInt(Integer::intValue).toArray();
     }
 }

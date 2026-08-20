@@ -53,12 +53,12 @@ public class Solution_260119 {
     public static int solution(String[][] clothes) {
         Map<String, Integer> map = new HashMap<>();
         for (String[] clothe : clothes) {
-            map.put(clothe[1], map.getOrDefault(clothe[1], 1) + 1);
+            map.put(clothe[1], map.getOrDefault(clothe[1], 0) + 1);
         }
 
         int sum = 1;
         for (Map.Entry<String, Integer> e : map.entrySet()) {
-            sum *= e.getValue();
+            sum *= (e.getValue() + 1);
         }
 
         return sum - 1;
