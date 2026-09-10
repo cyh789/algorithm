@@ -38,7 +38,10 @@ public class Solution_260304 {
     //[3, 30, 34, 5, 9]	"9534330"
     public static String solution(int[] numbers) {
         String[] temp = Arrays.stream(numbers).boxed().map(String::valueOf).toArray(String[]::new);
+        System.out.println(Arrays.toString(temp));
+
         Arrays.sort(temp, (o1, o2) -> (o2 + o1).compareTo(o1 + o2));
+        System.out.println(Arrays.toString(temp));
 
         StringBuilder sb = new StringBuilder();
         for (String s : temp) {
